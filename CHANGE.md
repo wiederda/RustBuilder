@@ -427,3 +427,13 @@ Git-Quelle) holt den aktuellen Stand von `main`. `RustBuilder` und
 3. Optional: mehrere Projekte gleichzeitig bauen (Warteschlange).
 4. Optional: weitere GitHub-Aktionen (Release löschen, Assets einzeln
    entfernen) mit denselben Bestätigungspflichten.
+
+---
+
+## Nachtrag 31.12.2026: Release-Build von RustBuilder selbst
+
+- Fehlerbild im Log (`rustbuilder.log.2026-12-31-08`) beim Release von RustBuilder über RustBuilder: `CVTRES : fatal error CVT1100: Doppelte Ressource. type:VERSION, name:1, language:0x0409`, danach `LNK1123` und Cargo-Exit 101.
+- Ursache: Die Linker-Kommandozeile enthielt sowohl die von RustBuilder erzeugte `resources-rustbuilder-gui.res` als auch die von `rustbuilder-gui/build.rs` per `winresource` erzeugte `main_res.res` – beide mit `VERSIONINFO` name 1, Sprache `0x0409`.
+- Lösung: `rustbuilder-gui/build.rs` prüft `CARGO_ENCODED_RUSTFLAGS` auf ein bereits von RustBuilder verlinktes `.res` (`link-arg=...res`) und überspringt in diesem Fall `winresource` (`cargo:rerun-if-env-changed=CARGO_ENCODED_RUSTFLAGS`). Bei direktem `cargo build` bleibt `winresource` aktiv. In `rustbuilder.toml` unter `[windows]` wurden `icon = "rustbuilder-gui/assets/rustbuilder.ico"` und `file_description` gesetzt, damit der verwaltete Release-Build Icon und Beschreibung aus der RustBuilder-Ressource erhält.
+- Verifiziert: Release-Build von `rustbuilder-gui` mit `CARGO_ENCODED_RUSTFLAGS` (`-C\x1flink-arg=<.res>`) erfolgreich; die erzeugte `RustBuilder.exe` hat `FileVersion`/`ProductVersion` `0.1.0.0`, `ProductName=RustBuilder`, `OriginalFilename=RustBuilder.exe`, `InternalName=RustBuilder`, Beschreibung und das orangefarbene RustBuilder-Icon (Zentrum RGB 222,105,35). Direkter `cargo build --release` weiterhin erfolgreich.
+- Dokumentiert in `README.md` Abschnitt 13 (Fehlerbehebung).

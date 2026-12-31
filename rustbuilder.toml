@@ -11,24 +11,20 @@ target = "x86_64-pc-windows-msvc"
 
 [windows]
 product_name = "RustBuilder"
-file_description = ""
+file_description = "RustBuilder - Rust-Projekte bauen und veröffentlichen"
 company_name = ""
 copyright = ""
-icon = ""
+icon = "rustbuilder-gui/assets/rustbuilder.ico"
 
 [release]
-zip = true
+zip = false
 zip_name = "{project}-{version}-{target}.zip"
-exe_mode = "both"
-
-[[release.files]]
-source = "README.md"
-destination = "README.md"
-mode = "zip"
+exe_mode = "upload"
+files = []
 
 [github]
-enabled = false
-repository = ""
+enabled = true
+repository = "wiederda/RustBuilder"
 tag_name = "v{version}"
 name = "{project} v{version}"
 body = ""

@@ -608,7 +608,7 @@ Globale Einstellungen (`settings.toml`) umfassen unter anderem:
 | `Kein GitHub-Token gespeichert` | Token in den Einstellungen speichern oder Umgebungsvariable setzen |
 | `GitHub ... nicht erreichbar` / `Authentifizierung fehlgeschlagen` | Netzwerk prüfen bzw. Token auf Gültigkeit und Rechte (`repo`/Contents-Schreibrechte) prüfen |
 | `Repository oder Tag wurden seit der letzten Prüfung geändert` | Release-Status erneut prüfen |
-| `CVTRES : fatal error CVT1100: Doppelte Ressource. type:VERSION` | Das Projekt bettet eigene Versionsressourcen ein (z. B. `build.rs` mit `winresource`, eigene `.rc`-Datei). RustBuilder erzeugt die `VERSIONINFO`-Ressource selbst aus der Cargo-Version und `rustbuilder.toml`; die projektseitige Versionsressource entfernen und die Werte in `rustbuilder.toml` unter `[windows]` pflegen. |
+| `CVTRES : fatal error CVT1100: Doppelte Ressource. type:VERSION` | Das Projekt bettet eigene Versionsressourcen ein (z. B. `build.rs` mit `winresource`, eigene `.rc`-Datei). RustBuilder erzeugt die `VERSIONINFO`-Ressource selbst aus der Cargo-Version und `rustbuilder.toml`; die projektseitige Versionsressource entfernen und die Werte in `rustbuilder.toml` unter `[windows]` pflegen. Bei RustBuilder selbst erkennt `rustbuilder-gui/build.rs` ein von RustBuilder verlinktes `.res` in `CARGO_ENCODED_RUSTFLAGS` und überspringt dann `winresource`; Icon und Dateibeschreibung kommen für Release-Builds aus `rustbuilder.toml`. |
 | Build schlägt fehl | Build-Ausgabe auf der Seite **Build** und die Log-Datei prüfen |
 
 Nicht Bestandteil dieser Version: Linux-/macOS-Builds, Cross-Compilation,
