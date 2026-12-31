@@ -1,0 +1,28 @@
+[package]
+name = "rustbuilder-core"
+version.workspace = true
+edition.workspace = true
+rust-version.workspace = true
+license.workspace = true
+
+[dependencies]
+rust-core.workspace = true
+rust-core-error.workspace = true
+rust-core-config.workspace = true
+rust-core-filesystem.workspace = true
+rust-core-logging.workspace = true
+rust-core-process.workspace = true
+rust-core-platform.workspace = true
+rust-core-security.workspace = true
+rust-core-network.workspace = true
+rust-core-archive.workspace = true
+serde.workspace = true
+serde_json.workspace = true
+toml.workspace = true
+toml_edit.workspace = true
+semver.workspace = true
+sha2.workspace = true
+hex.workspace = true
+
+[dev-dependencies]
+tempfile = "3.14"

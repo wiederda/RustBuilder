@@ -1,0 +1,38 @@
+[project]
+name = "RustBuilder"
+
+[build]
+package = "rustbuilder-gui"
+bin = "RustBuilder"
+bins = []
+targets = []
+profile = "release"
+target = "x86_64-pc-windows-msvc"
+
+[windows]
+product_name = "RustBuilder"
+file_description = ""
+company_name = ""
+copyright = ""
+icon = ""
+
+[release]
+zip = true
+zip_name = "{project}-{version}-{target}.zip"
+exe_mode = "both"
+
+[[release.files]]
+source = "README.md"
+destination = "README.md"
+mode = "zip"
+
+[github]
+enabled = false
+repository = ""
+tag_name = "v{version}"
+name = "{project} v{version}"
+body = ""
+draft = false
+prerelease = false
+make_latest = true
+target_commitish = ""

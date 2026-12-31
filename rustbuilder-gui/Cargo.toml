@@ -1,0 +1,27 @@
+[package]
+name = "rustbuilder-gui"
+version.workspace = true
+edition.workspace = true
+rust-version.workspace = true
+license.workspace = true
+
+[[bin]]
+name = "RustBuilder"
+path = "src/main.rs"
+
+[build-dependencies]
+winresource = "0.1.34"
+
+[dependencies]
+rustbuilder-core = { path = "../rustbuilder-core" }
+rust-core.workspace = true
+rust-core-error.workspace = true
+rust-core-logging.workspace = true
+rust-core-platform.workspace = true
+rust-core-filesystem.workspace = true
+rust-core-process.workspace = true
+rust-core-gui.workspace = true
+eframe.workspace = true
+egui.workspace = true
+serde.workspace = true
+chrono.workspace = true
